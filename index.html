@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kairos ご提案｜四つの窓を、ひとつの扉に。</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@500;700;900&family=Noto+Sans+JP:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#2B2B2B;
+    --paper:#F3ECDF;
+    --paper-deep:#E8DFCC;
+    --navy:#1B3A4B;
+    --navy-deep:#122732;
+    --vermilion:#C6543B;
+    --bamboo:#6B8F71;
+    --gold:#C9A227;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--paper);
+    color:var(--ink);
+    font-family:'Noto Sans JP',sans-serif;
+    font-weight:400;
+    line-height:1.9;
+    overflow-x:hidden;
+  }
+  h1,h2,h3,.serif{
+    font-family:'Noto Serif TC',serif;
+  }
+  a{color:inherit;}
+  .wrap{
+    max-width:1080px;
+    margin:0 auto;
+    padding:0 32px;
+  }
+  /* ===== 装飾用の透かし漢字 ===== */
+  .kanji-watermark{
+    position:absolute;
+    font-family:'Noto Serif TC',serif;
+    font-weight:900;
+    color:rgba(255,255,255,0.04);
+    line-height:1;
+    pointer-events:none;
+    user-select:none;
+    z-index:0;
+  }
+  .kanji-watermark.dark{color:rgba(27,58,75,0.05);}
+
+  /* ===== HERO ===== */
+  .hero{
+    position:relative;
+    background:linear-gradient(160deg,var(--navy) 0%,var(--navy-deep) 70%);
+    color:var(--paper);
+    padding:96px 0 120px;
+    overflow:hidden;
+  }
+  .hero .kanji-watermark{
+    font-size:38vw;
+    top:-8vw;
+    right:-10vw;
+  }
+  .hero-inner{
+    position:relative;
+    z-index:2;
+    display:flex;
+    flex-wrap:wrap;
+    align-items:center;
+    gap:56px;
+  }
+  .hero-text{flex:1 1 380px;}
+  .badge{
+    display:inline-flex;
+    align-items:center;
+    gap:10px;
+    border:1px solid rgba(243,236,223,0.5);
+    border-radius:999px;
+    padding:8px 20px;
+    font-size:0.78rem;
+    letter-spacing:0.14em;
+    margin-bottom:36px;
+    color:#F3ECDF;
+  }
+  .badge::before{
+    content:"";
+    width:8px;height:8px;border-radius:50%;
+    background:var(--vermilion);
+    display:inline-block;
+  }
+  .hero h1{
+    font-size:clamp(2.1rem,5vw,3.4rem);
+    font-weight:900;
+    line-height:1.5;
+    margin-bottom:28px;
+  }
+  .hero h1 span{
+    color:var(--gold);
+  }
+  .hero p.lead{
+    font-size:1.02rem;
+    max-width:520px;
+    color:rgba(243,236,223,0.86);
+    margin-bottom:12px;
+  }
+  .hero-sub{
+    font-size:0.85rem;
+    letter-spacing:0.05em;
+    color:rgba(243,236,223,0.55);
+    margin-top:28px;
+  }
+
+  /* ===== 4窓ビジュアル（統合モチーフ） ===== */
+  .windows-visual{
+    flex:1 1 280px;
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:14px;
+    max-width:320px;
+    margin:0 auto;
+  }
+  .windows-visual .pane{
+    aspect-ratio:1/1;
+    border-radius:14px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-family:'Noto Serif TC',serif;
+    font-size:1.6rem;
+    font-weight:700;
+    color:rgba(243,236,223,0.9);
+    position:relative;
+    backdrop-filter:blur(2px);
+    animation:floatPane 6s ease-in-out infinite;
+  }
+  .pane1{background:linear-gradient(135deg,#2e5266,#1B3A4B);animation-delay:0s;}
+  .pane2{background:linear-gradient(135deg,#C6543B,#8f3b28);animation-delay:0.6s;}
+  .pane3{background:linear-gradient(135deg,#6B8F71,#3f5c46);animation-delay:1.2s;}
+  .pane4{background:linear-gradient(135deg,#C9A227,#8a6d18);animation-delay:1.8s;}
+  @keyframes floatPane{
+    0%,100%{transform:translateY(0);}
+    50%{transform:translateY(-8px);}
+  }
+  .windows-visual .arrow{
+    grid-column:1/3;
+    text-align:center;
+    color:rgba(243,236,223,0.55);
+    font-size:0.75rem;
+    letter-spacing:0.2em;
+  }
+
+  /* ===== SECTION 共通 ===== */
+  section{
+    position:relative;
+    padding:88px 0;
+  }
+  .section-label{
+    display:block;
+    font-size:0.78rem;
+    letter-spacing:0.2em;
+    color:var(--vermilion);
+    font-weight:700;
+    margin-bottom:16px;
+  }
+  .section-title{
+    font-size:clamp(1.5rem,3.4vw,2.1rem);
+    font-weight:700;
+    margin-bottom:32px;
+    color:var(--navy);
+  }
+
+  /* ===== 理解セクション ===== */
+  .understand{
+    background:var(--paper-deep);
+  }
+  .understand .grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:40px;
+    align-items:start;
+  }
+  .understand p{
+    margin-bottom:16px;
+    font-size:0.98rem;
+  }
+  .tag-list{
+    display:flex;
+    flex-wrap:wrap;
+    gap:10px;
+    margin-top:20px;
+  }
+  .tag-list span{
+    background:#fff;
+    border:1px solid rgba(27,58,75,0.15);
+    padding:6px 14px;
+    border-radius:8px;
+    font-size:0.78rem;
+    color:var(--navy);
+  }
+  .pain-card{
+    background:#fff;
+    border-left:4px solid var(--vermilion);
+    padding:22px 24px;
+    border-radius:6px;
+    margin-bottom:16px;
+    box-shadow:0 6px 18px rgba(27,58,75,0.06);
+  }
+  .pain-card b{
+    display:block;
+    font-family:'Noto Serif TC',serif;
+    color:var(--navy);
+    margin-bottom:6px;
+    font-size:1rem;
+  }
+
+  /* ===== 価値セクション ===== */
+  .value{background:var(--paper);}
+  .value-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
+    gap:24px;
+  }
+  .value-card{
+    background:#fff;
+    border-radius:16px;
+    padding:30px 26px;
+    position:relative;
+    overflow:hidden;
+    border:1px solid rgba(27,58,75,0.08);
+    transition:transform .25s ease, box-shadow .25s ease;
+  }
+  .value-card:hover{
+    transform:translateY(-6px);
+    box-shadow:0 16px 34px rgba(27,58,75,0.12);
+  }
+  .value-card .num{
+    font-family:'Noto Serif TC',serif;
+    font-size:2.4rem;
+    font-weight:900;
+    color:var(--paper-deep);
+    position:absolute;
+    top:8px;
+    right:18px;
+    z-index:0;
+  }
+  .value-card h3{
+    font-size:1.08rem;
+    color:var(--navy);
+    margin-bottom:12px;
+    position:relative;
+    z-index:1;
+  }
+  .value-card p{
+    font-size:0.9rem;
+    color:#4a4a4a;
+    position:relative;
+    z-index:1;
+  }
+  .value-card .dot{
+    width:10px;height:10px;border-radius:50%;
+    margin-bottom:14px;
+  }
+  .dot.c1{background:var(--vermilion);}
+  .dot.c2{background:var(--bamboo);}
+  .dot.c3{background:var(--gold);}
+  .dot.c4{background:var(--navy);}
+  .dot.c5{background:#8f3b28;}
+
+  /* ===== スケジュール ===== */
+  .schedule{
+    background:linear-gradient(180deg,var(--navy) 0%, var(--navy-deep) 100%);
+    color:var(--paper);
+  }
+  .schedule .section-title{color:var(--paper);}
+  .schedule .section-label{color:var(--gold);}
+  .timeline{
+    display:flex;
+    flex-direction:column;
+    gap:0;
+    margin-top:20px;
+  }
+  .tl-item{
+    display:grid;
+    grid-template-columns:110px 1fr;
+    gap:24px;
+    padding:24px 0;
+    border-bottom:1px solid rgba(243,236,223,0.14);
+  }
+  .tl-item:last-child{border-bottom:none;}
+  .tl-phase{
+    font-family:'Noto Serif TC',serif;
+    font-weight:700;
+    color:var(--gold);
+    font-size:0.95rem;
+    letter-spacing:0.05em;
+  }
+  .tl-content h3{
+    font-size:1.05rem;
+    margin-bottom:8px;
+    font-family:'Noto Serif TC',serif;
+  }
+  .tl-content p{
+    font-size:0.88rem;
+    color:rgba(243,236,223,0.78);
+  }
+  .budget-note{
+    margin-top:40px;
+    background:rgba(243,236,223,0.06);
+    border:1px solid rgba(243,236,223,0.18);
+    border-radius:12px;
+    padding:24px 28px;
+    font-size:0.88rem;
+    color:rgba(243,236,223,0.85);
+  }
+  .budget-note b{color:var(--gold);}
+
+  /* ===== クロージング ===== */
+  .closing{
+    background:var(--paper);
+    text-align:center;
+    padding:110px 0 100px;
+    position:relative;
+  }
+  .closing .kanji-watermark.dark{
+    font-size:24vw;
+    left:50%;
+    top:10%;
+    transform:translateX(-50%);
+  }
+  .closing h2{
+    font-size:clamp(1.6rem,4vw,2.3rem);
+    color:var(--navy);
+    margin-bottom:22px;
+    position:relative;
+    z-index:1;
+  }
+  .closing p{
+    max-width:520px;
+    margin:0 auto 40px;
+    color:#4a4a4a;
+    position:relative;
+    z-index:1;
+  }
+  .cta-btn{
+    display:inline-block;
+    background:var(--vermilion);
+    color:#fff;
+    padding:18px 46px;
+    border-radius:999px;
+    font-weight:700;
+    letter-spacing:0.05em;
+    text-decoration:none;
+    box-shadow:0 14px 30px rgba(198,84,59,0.35);
+    position:relative;
+    z-index:1;
+    transition:transform .2s ease;
+  }
+  .cta-btn:hover{transform:translateY(-3px);}
+  .stamp{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    width:64px;height:64px;
+    border:2px solid var(--vermilion);
+    border-radius:50%;
+    color:var(--vermilion);
+    font-family:'Noto Serif TC',serif;
+    font-weight:900;
+    font-size:1.2rem;
+    margin:0 auto 26px;
+    position:relative;
+    z-index:1;
+  }
+
+  footer{
+    background:var(--navy-deep);
+    color:rgba(243,236,223,0.5);
+    text-align:center;
+    padding:28px 0;
+    font-size:0.78rem;
+    letter-spacing:0.06em;
+  }
+
+  @media(max-width:760px){
+    .understand .grid{grid-template-columns:1fr;}
+    .hero-inner{flex-direction:column;}
+    .tl-item{grid-template-columns:1fr;gap:6px;}
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="kanji-watermark">統</div>
+  <div class="wrap hero-inner">
+    <div class="hero-text">
+      <span class="badge">KAIROS — WEB/PWA TO NATIVE PROPOSAL</span>
+      <h1>四つの窓を、<br><span>ひとつの扉</span>に。</h1>
+      <p class="lead">単語・文法・添削・学習記録。台湾華語スクールの学びを支えてきた4つのアプリを、1つの体験へ。App Store・Google Playへ、生徒一人ひとりの歩みを引き継いだまま届けます。</p>
+      <p class="hero-sub">haopengyou 様への Kairos からのご提案書</p>
+    </div>
+    <div class="windows-visual">
+      <div class="pane pane1">词</div>
+      <div class="pane pane2">改</div>
+      <div class="pane pane3">法</div>
+      <div class="pane pane4">録</div>
+      <div class="arrow">↓ 統合 ・ 同期 ・ 配信 ↓</div>
+    </div>
+  </div>
+</section>
+
+<!-- 理解セクション -->
+<section class="understand">
+  <div class="wrap">
+    <span class="section-label">UNDERSTANDING THE REQUEST</span>
+    <h2 class="section-title">見えている景色は、同じです。</h2>
+    <div class="grid">
+      <div>
+        <p>単語・文法・添削・学習レポート。それぞれが独立して育ってきたアプリだからこそ、今 “ひとつにまとめる” ことの難しさがあると感じています。単に画面を並べるのではなく、<strong>生徒の学習体験を途切れさせないこと</strong>が核心だと理解しています。</p>
+        <p>Claude API による添削、Google Cloud TTS の音声、LINEへのコピー連携、GAS／スプレッドシートでのデータ管理——これらは「動いている資産」です。作り直すのではなく、<strong>活かしながら土台を組み替える</strong>アプローチが必要だと考えています。</p>
+        <div class="tag-list">
+          <span>Netlify / PWA</span>
+          <span>Google Apps Script</span>
+          <span>Claude API</span>
+          <span>Google Cloud TTS</span>
+          <span>LINE 連携</span>
+          <span>App Store / Google Play</span>
+        </div>
+      </div>
+      <div>
+        <div class="pain-card">
+          <b>❶ 端末をまたぐと、学びが途切れる</b>
+          進捗・記録・添削結果が端末ローカルに閉じており、スマホからタブレットに変えた瞬間に履歴が消える——これは「アプリの数」ではなく「データの置き場所」の課題です。
+        </div>
+        <div class="pain-card">
+          <b>❷ 有料化したくても、ログインの土台がない</b>
+          受講期間中は無料、卒業後は月額。この設計を実現するには、生徒を「識別」できる認証基盤が前提になります。まず作るべきは機能ではなく、この土台だと理解しています。
+        </div>
+        <div class="pain-card">
+          <b>❸ ストア配信は「変換」ではなく「再設計」</b>
+          PWAをそのまま包むのか、ネイティブに寄せるのか。審査基準・保守コスト・将来の機能拡張性まで含めた判断が必要な工程だと捉えています。
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 提供価値 -->
+<section class="value">
+  <div class="wrap">
+    <span class="section-label">WHAT KAIROS CAN DO</span>
+    <h2 class="section-title">Kairos がご提供できること</h2>
+    <div class="value-grid">
+      <div class="value-card">
+        <span class="num">01</span>
+        <div class="dot c1"></div>
+        <h3>4アプリ統合設計</h3>
+        <p>単語・文法・添削・記録を1つのアプリ／1つのハブ構造に再構成。既存のUI資産を活かしつつ、迷わない導線を設計します。</p>
+      </div>
+      <div class="value-card">
+        <span class="num">02</span>
+        <div class="dot c2"></div>
+        <h3>生徒別ログイン＆同期基盤</h3>
+        <p>認証機能とクラウドDBを新設し、進捗・記録・添削結果を一元管理。端末を変えても続きから学べる状態を実現します。</p>
+      </div>
+      <div class="value-card">
+        <span class="num">03</span>
+        <div class="dot c3"></div>
+        <h3>無料／有料の切り替え設計</h3>
+        <p>「受講期間中は無料、卒業後は月額」のような権限管理を見据えた設計。将来の課金導入にそのまま接続できる形にします。</p>
+      </div>
+      <div class="value-card">
+        <span class="num">04</span>
+        <div class="dot c4"></div>
+        <h3>ストア配信対応一式</h3>
+        <p>アイコン・スプラッシュ画面・プライバシーポリシーなど、App Store／Google Play審査に必要な調整と申請サポート。</p>
+      </div>
+      <div class="value-card">
+        <span class="num">05</span>
+        <div class="dot c5"></div>
+        <h3>実装方式の比較提案</h3>
+        <p>PWAラッピング vs フルネイティブ。コスト・保守性・拡張性の観点で比較し、貴校に合った推奨案を明確にご説明します。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- スケジュール -->
+<section class="schedule">
+  <div class="wrap">
+    <span class="section-label">HOW WE WORK</span>
+    <h2 class="section-title">進め方のイメージ</h2>
+    <div class="timeline">
+      <div class="tl-item">
+        <div class="tl-phase">STEP 1<br>約1週間</div>
+        <div class="tl-content">
+          <h3>ヒアリング・棚卸し</h3>
+          <p>現行4アプリの機能・データ構造・API連携を確認し、統合の全体像と実装方式の方向性を固めます。</p>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-phase">STEP 2<br>約1〜2週間</div>
+        <div class="tl-content">
+          <h3>設計フェーズ</h3>
+          <p>認証・DB設計、実装方式（PWA／ネイティブ）の決定、UI統合方針の確定。ここで比較資料もご提示します。</p>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-phase">STEP 3<br>約3〜4週間</div>
+        <div class="tl-content">
+          <h3>開発・統合実装</h3>
+          <p>クイズ、進捗記録、添削、音声再生、LINE連携など既存機能を維持しながら、1つのアプリへ統合していきます。</p>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-phase">STEP 4<br>約1〜2週間</div>
+        <div class="tl-content">
+          <h3>ストア申請・審査対応</h3>
+          <p>アイコン・スプラッシュ・プライバシーポリシーを整え、App Store／Google Playへ提出。審査対応まで伴走します。</p>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-phase">STEP 5</div>
+        <div class="tl-content">
+          <h3>リリース・引き継ぎ</h3>
+          <p>公開後の運用方法をドキュメント化し、今後の機能追加（有料化など）にも対応しやすい形でお渡しします。</p>
+        </div>
+      </div>
+    </div>
+    <div class="budget-note">
+      ご提示いただいたご予算 <b>30〜40万円</b> の範囲では、まず「統合設計＋ログイン同期基盤＋ストア提出まで」をMVPスコープとしてご提案し、有料化機能などは第2フェーズとして段階的に進める形が現実的と考えています。詳細なお見積りはヒアリング後に確定させてください。
+    </div>
+  </div>
+</section>
+
+<!-- クロージング -->
+<section class="closing">
+  <div class="kanji-watermark dark">扉</div>
+  <div class="wrap">
+    <div class="stamp">桥</div>
+    <h2>まずは、今の4つのアプリを<br>見せてください。</h2>
+    <p>現状の構成を拝見できれば、統合方式や概算お見積り、スケジュール感をより具体的にお伝えできます。台湾華語を学ぶ生徒さんたちの学びが、端末を超えてつながる仕組みを、一緒に作らせてください。</p>
+    <a href="#" class="cta-btn">Kairos に相談してみる</a>
+  </div>
+</section>
+
+<footer>
+  Kairos — Web制作・システム開発チーム ｜ 本提案は haopengyou 様の募集内容に基づき作成しています
+</footer>
+
+</body>
+</html>
